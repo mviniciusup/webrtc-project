@@ -73,6 +73,13 @@ ws.onmessage = async (message) => {
         initiateCall(peerId);
     }
 
+    // TRATAMENTO DE DESCONEXÃO RECEBIDO DA AWS
+    if ((type === 'user-left' || type === 'user-disconnected') && peerId) {
+        console.log(`Usuário desconectou: ${peerId}. Removendo card...`);
+        removePeerConnection(peerId);
+        return;
+    }
+
     else if (offer) {
         console.log(`Recebido Offer de: ${peerId}`);
         let pc = getOrCreatePeerConnection(peerId); 
@@ -181,6 +188,15 @@ function getOrCreatePeerConnection(peerId) {
                 target: peerId,
                 candidate: event.candidate
             }));
+        }
+    };
+
+    pc.oniceconnectionstatechange = () => {
+        if (pc.iceConnectionState === "disconnected" || 
+            pc.iceConnectionState === "failed" || 
+            pc.iceConnectionState === "closed") {
+            console.log(`Conexão de rede perdida com o peer ${peerId}. Removendo...`);
+            removePeerConnection(peerId);
         }
     };
 
