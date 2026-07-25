@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>WebRTC Chat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="icon" type="image/png" href="media/voice-chat.ico">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="logo"><i class="fa-solid fa-satellite-dish"></i> WebRTC<span> Chat</span></div>
+        </header>
+
+        <main class="peers-grid" id="peersGrid">
+            <div class="peer-card local" id="localPeer">
+                <div class="avatar-wrapper speaking">
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=peer1" alt="Avatar">
+                    <div class="audio-box">
+                        <canvas class="wave" id="wave" width="50" height="30"></canvas>
+                    </div>
+                </div>
+
+                <div class="peer-info">
+                    <span class="name">Você</span>
+                    <span class="status">Conectado</span>
+                </div>
+            </div>
+
+        </main>
+        
+
+        <footer class="controls-bar">
+            <button class="control-btn" id="btnMute" title="Mutar Microfone">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+            <button class="control-btn disconnect" id="btnHangup" title="Desconectar">
+                <img alt="Phone Hangup SVG Vector Icon" width="20" height="20" loading="eager" decoding="sync" fetchpriority="high" importance="high" src="https://cdn-icons-png.flaticon.com/512/13994/13994121.png" style="width: 30px; height: 30px; max-width: 100%; object-fit: contain; display: block;">
+            </button>
+            <button class="control-btn toggle-bg" id="btnDeaf" title="Mutar Áudio dos Outros">
+                <i class="fa-solid fa-volume-high"></i>
+            </button>
+        </footer>
+    </div>
+
+</body>
+</html>
